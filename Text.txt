@@ -1,0 +1,23 @@
+Create a modern, clean Web UI menu layout using HTML and tailwind CSS (or pure CSS) that exactly replicates the uploaded image. Follow these precise layout, structure, and design specifications:
+
+1. Orientation & Layout:
+- The design should be a horizontal menu bar centered on a light gray background (#EAEAEA or similar).
+- The menu container itself is a wide, white rounded rectangle shape spanning vertically across the screen with soft rounded corners.
+- Inside this container, place three navigation items arranged in a neat vertical column (or horizontal row if the original image was meant to be landscape orientation—provide a clean, responsive layout).
+
+2. Menu Items & Typography:
+- There are three specific menu items: "ATTENDANCE", "PAN QC", and "GARMENT INFO".
+- The text labels must use a clean, modern sans-serif font (like Arial, Inter, or Roboto), styled in uppercase, with a medium-gray color (#555555) for crisp readability.
+- The text should be positioned neatly next to or below its corresponding icon with even spacing.
+
+3. Icons Design:
+- Each item has a distinct, stylized rectangular icon box with a subtle border and soft inner shadows or gradients:
+  * ATTENDANCE Icon: Features an orange calendar graphic, a clock face overlay, and a digital time readout inside showing "07:00:00".
+  * PAN QC Icon: Features a green-themed graphic containing a stylized magnifying glass inspecting a golden shirt/panel silhouette.
+  * GARMENT INFO Icon: Features a blue-themed graphic showing a colorful polo shirt icon with an 'i' (information) badge or person dot graphic on the right.
+
+4. Interactive States:
+- Add a smooth, subtle hover effect to each menu item (e.g., a slight background color change to light gray, a tiny scale up, or a subtle box-shadow increase) to make it feel like a functional application dashboard.
+- Include a simple mouse pointer cursor (arrow) on the screen to match the screenshot vibe.
+
+Ensure the final code is semantic, completely self-contained, clean, and fully responsive.
