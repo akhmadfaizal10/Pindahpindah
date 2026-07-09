@@ -1,0 +1,1 @@
+Scan id card ambil di employee card_id -> nik -> scan RFID barang-> tabel card_converts->column id_card -> column id_convert -> cek id_convert di tabel  qcpan_outputs column barcode -> defect_code value 800/900 -> simpan data  ke tabel outputdetailpacking_stocks-> barcode, nik, grade berdasarkan defect_code jika 800 maka B jika 900 maka C, created at, tglpackingin, user_id->nik
