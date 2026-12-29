@@ -1,0 +1,75 @@
+Penyebabnya di persistLay(), field splice_wastage memang belum disimpan sama sekali (baru ada di validasi saveLayDraft() dan dibaca di lay detail):
+ * rolls.*.splice_wastage: di lay detail dibaca dari $s->splice_wastage_yard & $s->splice_wastage_inch (baris 765–768), tapi di $lay->shades()->create(...) (baris 1523–1530) tidak ikut di-insert.
+ * Top-level splice_wastage: di lay detail dibaca dari $splices->first()['wastage'] (baris 903), tapi persistLay() cuma memproses $request->has('splices') (baris 1481) dan mengabaikan $request->has('splice_wastage') kalau splices tidak dikirim.
+Berikut perbaikannya di persistLay():
+1. Untuk top-level splice_wastage (baris 1481–1499)
+Cari kode ini:
+                $lay->splices()->create([
+                    'heading'      => $n + 1,
+                    'length_yard'  => $lengthYard,
+                    'length_inch'  => $lengthInch,
+                    'wastage_yard' => $wastageYard,
+                    'wastage_inch' => $wastageInch,
+                ]);
+            }
+        }
+
+Tambahkan elseif tepat setelah } penutup if ($request->has('splices')):
+        } elseif ($request->has('splice_wastage')) {
+            $lay->splices()->delete();
+
+            [$wastageYard, $wastageInch] = $this->yardInch(
+                $request->input('splice_wastage')
+            );
+
+            if ($wastageYard > 0 || $wastageInch > 0) {
+                $lay->splices()->create([
+                    'heading'      => 1,
+                    'length_yard'  => 0,
+                    'length_inch'  => 0,
+                    'wastage_yard' => $wastageYard,
+                    'wastage_inch' => $wastageInch,
+                ]);
+            }
+        }
+
+2. Untuk rolls.*.splice_wastage (baris 1517–1530)
+Cari kode ini:
+                [$damageYard, $damageInch] = $this->yardInch(
+                    data_get($row, 'damages')
+                );
+
+                $rollName = trim((string) data_get($row, 'roll_name', ''));
+
+                $shade = $lay->shades()->create([
+                    'shade'        => data_get($row, 'shade'),
+                    'roll_fabric'  => $rollName !== '' ? $rollName : null,
+                    'qty'          => data_get($row, 'roll_length'),
+                    'actual_plies' => $plies,
+                    'damages_yard' => $damageYard,
+                    'damages_inch' => $damageInch,
+                ]);
+
+Ubah menjadi:
+                [$damageYard, $damageInch] = $this->yardInch(
+                    data_get($row, 'damages')
+                );
+
+                [$spliceWastageYard, $spliceWastageInch] = $this->yardInch(
+                    data_get($row, 'splice_wastage')
+                );
+
+                $rollName = trim((string) data_get($row, 'roll_name', ''));
+
+                $shade = $lay->shades()->create([
+                    'shade'               => data_get($row, 'shade'),
+                    'roll_fabric'         => $rollName !== '' ? $rollName : null,
+                    'qty'                 => data_get($row, 'roll_length'),
+                    'actual_plies'        => $plies,
+                    'damages_yard'        => $damageYard,
+                    'damages_inch'        => $damageInch,
+                    'splice_wastage_yard' => $spliceWastageYard,
+                    'splice_wastage_inch' => $spliceWastageInch,
+                ]);
+
+Pastikan juga di model relasi shades() kolom splice_wastage_yard dan splice_wastage_inch sudah ada di tabel database serta terdaftar di $fillable.
